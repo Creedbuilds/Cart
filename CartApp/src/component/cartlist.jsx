@@ -1,94 +1,72 @@
- function Cartlist({
-  cart,
+import { Minus, Plus, Trash2 } from "lucide-react";
+import styles from "./Cartlist.module.css";
+
+function CartList({
+  items,
   increment,
   decrement,
+  deleteItem,
 }) {
   return (
-    <div className="flex-1">
+    <div className={styles.cartList}>
+      {items.map((item) => (
+        <div key={item.id} className={styles.card}>
+          {/* Product Image */}
+          <div className={styles.imageContainer}>
+            <img
+              src={item.image}
+              alt={item.name}
+              className={styles.image}
+            />
+          </div>
 
-      {cart.map((item) => (
+          {/* Product Details */}
+          <div className={styles.details}>
+            <h3>{item.name}</h3>
 
-        <div
-          key={item.id}
-          className="flex items-center justify-between py-5 border-b border-gray-100"
-        >
+            <p className={styles.category}>
+              {item.category}
+            </p>
 
-          {/* Left Side */}
-          <div className="flex gap-4">
+            <p className={styles.weight}>
+              {item.weight}
+            </p>
 
-            {/* Image */}
-
-            <div className="w-20 h-20 bg-[#FFF5F2] rounded-2xl flex items-center justify-center">
-
-              <img
-                src={item.image}
-                alt={item.name}
-                className="w-14 h-14 object-contain"
-              />
-
-            </div>
-
-            {/* Product Details */}
-
-            <div className="flex flex-col justify-center">
-
-              <h2 className="text-[20px] font-semibold text-gray-900">
-                {item.name}
-              </h2>
-
-              <p className="text-gray-500 text-sm">
-                {item.category}
-              </p>
-
-              <p className="text-gray-500 text-sm">
-                {item.weight}
-              </p>
-
-            </div>
-
+            <h4 className={styles.price}>
+              ${item.price.toFixed(2)}
+            </h4>
           </div>
 
           {/* Right Side */}
+          <div className={styles.actions}>
+            <button
+              className={styles.deleteBtn}
+              onClick={() => deleteItem(item.id)}
+            >
+              <Trash2 size={18} />
+            </button>
 
-          <div className="flex flex-col items-end gap-3">
-
-            {/* Quantity */}
-
-            <div className="flex items-center gap-5 bg-[#FFF5F2] px-4 py-2 rounded-full">
-
+            <div className={styles.quantity}>
               <button
+                className={styles.qtyBtn}
                 onClick={() => decrement(item.id)}
-                className="text-xl"
               >
-                -
+                <Minus size={16} />
               </button>
 
-              <span className="font-medium">
-                {String(item.quantity).padStart(2, "0")}
-              </span>
+              <span>{item.quantity}</span>
 
               <button
-                onClick={() => increment(item.id)}
-                className="text-xl"
-              >
-                +
+                className={styles.qtyBtn}
+                onClick={() => increment(item.id)}  >
+                <Plus size={16} />
               </button>
-
             </div>
-
-            {/* Price */}
-
-            <p className="text-2xl font-bold">
-              ${item.price.toFixed(2)}
-            </p>
-
           </div>
-
         </div>
-
       ))}
-
     </div>
   );
 }
+
 export default Cartlist;

@@ -11,8 +11,7 @@ function Ordersum({
         <input
           type="text"
           placeholder="Enter coupon code"
-          className="flex-1 h-12 px-4 border border-gray-200 rounded-full outline-none text-sm"
-        />
+          className="flex-1 h-12 px-4 border border-gray-200 rounded-full outline-none text-sm" />
 
         <button className="bg-[#FFF5F2] text-[#F85A00] px-6 h-12 rounded-full font-semibold" >
           Apply
@@ -35,15 +34,12 @@ function Ordersum({
           <p className="text-gray-600">
             Sub Total
           </p>
-
           <p className="font-semibold">
             ${subtotal.toFixed(2)}
           </p>
-
         </div>
 
         {/* Delivery */}
-
         <div className="flex justify-between mb-6">
 
           <p className="text-gray-600">
